@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham Kumar — Portfolio</title>
+  <meta name="description" content="Interactive and professional portfolio website." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0e14; /* base dark */
+      --bg-soft: #111522;
+      --panel: #0f1424;
+      --text: #e6e9ef;
+      --muted: #9aa4b2;
+      --brand: #6ea8fe;
+      --brand-2: #a0ffe6;
+      --accent: #ffd166;
+      --ok: #2ecc71;
+      --bad: #ff647c;
+      --ring: rgba(110,168,254,.45);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --radius-full: 999px;
+    }
+    [data-theme="light"]{
+      --bg: #f7f9fc;
+      --bg-soft: #ffffff;
+      --panel: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --brand: #2563eb;
+      --brand-2: #06b6d4;
+      --accent: #f59e0b;
+      --ring: rgba(37,99,235,.35);
+      --shadow: 0 10px 30px rgba(31,41,55,.12);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--text); background:radial-gradient(1200px 700px at 80% -10%, rgba(110,168,254,.15), transparent), radial-gradient(900px 600px at -10% 20%, rgba(160,255,230,.1), transparent), var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{width:min(1200px, 92%); margin-inline:auto}
+
+    /* Top Nav */
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(10px);
+      background:linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,0));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; padding:12px 0;
+    }
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.3px}
+    .brand .logo{width:36px; height:36px; border-radius:12px; background:conic-gradient(from 140deg, var(--brand), var(--brand-2), var(--accent), var(--brand)); box-shadow:0 6px 18px rgba(110,168,254,.35)}
+    nav ul{list-style:none; display:flex; gap:18px; padding:0; margin:0; align-items:center}
+    nav a{padding:10px 14px; border-radius:var(--radius-full); opacity:.9}
+    nav a:hover, nav a[aria-current="page"]{background:rgba(110,168,254,.15); outline:1px solid rgba(110,168,254,.25); opacity:1}
+    .nav-actions{display:flex; gap:10px; align-items:center}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:var(--radius-full); background:linear-gradient(180deg, var(--brand), var(--brand-2)); color:#081018; font-weight:600; border:none; cursor:pointer; box-shadow:0 6px 18px rgba(110,168,254,.35)}
+    .btn.secondary{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.12); box-shadow:none}
+
+    /* Hero */
+    .hero{padding:80px 0 40px}
+    .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center}
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:var(--radius-full); background:rgba(110,168,254,.14); border:1px solid rgba(110,168,254,.25); font-size:13px; letter-spacing:.2px}
+    .title{font-size:clamp(32px, 4.4vw, 64px); line-height:1.05; margin:14px 0}
+    .subtitle{font-size:clamp(16px, 1.8vw, 20px); color:var(--muted)}
+    .hero-cta{display:flex; gap:12px; margin-top:22px; flex-wrap:wrap}
+
+    .hero-card{position:relative; border-radius:var(--radius); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.08); padding:22px; box-shadow:var(--shadow)}
+    .hero-card canvas{width:100%; height:320px; background:radial-gradient(600px 300px at 70% -20%, rgba(110,168,254,.2), transparent), radial-gradient(400px 250px at -10% 60%, rgba(160,255,230,.12), transparent)}
+    .hero-ticker{display:flex; gap:10px; overflow:auto; padding:8px 0 0; scrollbar-width:none}
+    .hero-ticker::-webkit-scrollbar{display:none}
+    .tag{font-size:12px; border:1px solid rgba(255,255,255,.14); padding:6px 10px; border-radius:var(--radius-full); color:var(--muted)}
+
+    /* Sections */
+    section{padding:70px 0}
+    .section-title{display:flex; align-items:center; justify-content:space-between; margin-bottom:24px}
+    .section-title h2{margin:0; font-size:28px}
+    .section-title p{margin:0; color:var(--muted)}
+
+    /* About */
+    .about{display:grid; grid-template-columns:1fr 1fr; gap:28px}
+    .about .panel{background:var(--panel); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+    .kv{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px}
+    .kv div{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius-sm); padding:12px}
+    .kv b{display:block; font-size:13px; color:var(--muted)}
+
+    /* Skills */
+    .skills{display:grid; grid-template-columns:repeat(4, 1fr); gap:14px}
+    .skill{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:14px}
+    .meter{height:8px; background:rgba(255,255,255,.08); border-radius:8px; overflow:hidden}
+    .meter>span{display:block; height:100%; background:linear-gradient(90deg, var(--brand), var(--brand-2)); width:0}
+
+    /* Projects */
+    .filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px}
+    .filter{padding:8px 12px; border-radius:var(--radius-full); border:1px solid rgba(255,255,255,.12); background:transparent; color:var(--text); cursor:pointer}
+    .filter[aria-pressed="true"]{background:rgba(110,168,254,.16); outline:1px solid rgba(110,168,254,.25)}
+    .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px}
+    .card{position:relative; overflow:hidden; border-radius:var(--radius); border:1px solid rgba(255,255,255,.08); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); box-shadow:var(--shadow)}
+    .card .thumb{aspect-ratio:16/10; background:linear-gradient(120deg, rgba(110,168,254,.35), rgba(160,255,230,.25)); position:relative}
+    .card .thumb::after{content:""; position:absolute; inset:0; background:radial-gradient(400px 200px at 70% -20%, rgba(255,255,255,.25), transparent)}
+    .card .body{padding:14px}
+    .card h3{margin:0 0 6px 0}
+    .card p{margin:0; color:var(--muted)}
+    .card .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+
+    /* Modal */
+    dialog{width:min(900px, 92%); border:none; border-radius:20px; padding:0; background:var(--panel); color:var(--text); box-shadow:0 40px 100px rgba(0,0,0,.55)}
+    dialog::backdrop{background:rgba(0,0,0,.6)}
+    .modal-head{display:flex; align-items:center; justify-content:space-between; padding:18px 18px 0}
+    .modal-body{padding:0 18px 18px}
+    .modal-hero{aspect-ratio:16/8; background:linear-gradient(120deg, rgba(110,168,254,.35), rgba(160,255,230,.25)); border-top-left-radius:20px; border-top-right-radius:20px}
+
+    /* Testimonials */
+    .carousel{position:relative; overflow:hidden; border-radius:var(--radius); border:1px solid rgba(255,255,255,.08); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03))}
+    .track{display:flex; transition:transform .5s ease}
+    .slide{flex:0 0 100%; padding:22px}
+
+    /* Contact */
+    form{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    form .full{grid-column:1/-1}
+    input, textarea{width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); color:var(--text)}
+    textarea{min-height:120px; resize:vertical}
+
+    /* Footer */
+    footer{padding:30px 0; color:var(--muted); border-top:1px solid rgba(255,255,255,.06)}
+
+    /* Responsive */
+    @media (max-width: 1000px){
+      .hero-grid{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr}
+      .skills{grid-template-columns:repeat(2, 1fr)}
+      .grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      nav ul{display:none}
+      .skills{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      form{grid-template-columns:1fr}
+    }
+
+    /* Reveal Animations */
+    [data-reveal]{opacity:0; transform:translateY(16px); transition:all .6s cubic-bezier(.2,.8,.2,1)}
+    [data-reveal].visible{opacity:1; transform:none}
+
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Shubham Kumar</span>
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn secondary" id="themeToggle" aria-pressed="false" aria-label="Toggle theme">🌗 Theme</button>
+        <a class="btn" href="#contact">Hire Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container" aria-label="Hero">
+      <div class="hero-grid">
+        <div>
+          <span class="chip"><span aria-hidden="true">🚀</span> Full‑Stack Developer • React • Spring Boot</span>
+          <h1 class="title">I craft fast, accessible, and delightful web experiences.</h1>
+          <p class="subtitle">I build end‑to‑end apps with React, TypeScript, Node/Spring Boot, and modern cloud. I love clean architectures, DX, and pixel‑perfect UX.</p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn">View Projects</a>
+            <a href="#contact" class="btn secondary">Let's Talk</a>
+            <a class="btn secondary" download href="#" id="downloadCV">Download CV</a>
+          </div>
+          <div class="hero-ticker" aria-label="Tech I use">
+            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">WebSockets</span><span class="tag">Docker</span><span class="tag">CI/CD</span>
+          </div>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <canvas id="orb"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container" aria-label="About">
+      <div class="section-title">
+        <h2>About</h2>
+        <p>Who I am and how I work</p>
+      </div>
+      <div class="about">
+        <div class="panel" data-reveal>
+          <h3>Brief</h3>
+          <p>I'm a developer focused on building reliable, secure, and joyful products. I care about performance, accessibility, and maintainable codebases.</p>
+          <div class="kv">
+            <div><b>Experience</b>3+ years</div>
+            <div><b>Location</b>India (IST)</div>
+            <div><b>Focus</b>Full‑Stack, Realtime, Cloud</div>
+            <div><b>Open To</b>Remote • Contract • Full‑time</div>
+          </div>
+        </div>
+        <div class="panel" data-reveal>
+          <h3>Highlights</h3>
+          <ul>
+            <li>Built real‑time chat & voice apps with WebSockets (10k+ concurrent users).</li>
+            <li>Designed secure auth systems (JWT + refresh tokens).</li>
+            <li>Optimized frontends to 95+ Lighthouse scores.</li>
+            <li>Implemented CI/CD pipelines and Dockerized microservices.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="container" aria-label="Skills">
+      <div class="section-title">
+        <h2>Skills</h2>
+        <p>Tools & tech I use daily</p>
+      </div>
+      <div class="skills">
+        <div class="skill" data-skill="90" data-reveal>
+          <strong>React / Next.js</strong>
+          <div class="meter" aria-label="React proficiency"><span style="width:0%"></span></div>
+        </div>
+        <div class="skill" data-skill="85" data-reveal>
+          <strong>TypeScript</strong>
+          <div class="meter"><span style="width:0%"></span></div>
+        </div>
+        <div class="skill" data-skill="80" data-reveal>
+          <strong>Node.js</strong>
+          <div class="meter"><span style="width:0%"></span></div>
+        </div>
+        <div class="skill" data-skill="75" data-reveal>
+          <strong>Java / Spring Boot</strong>
+          <div class="meter"><span style="width:0%"></span></div>
+        </div>
+        <div class="skill" data-skill="70" data-reveal>
+          <strong>PostgreSQL</strong>
+          <div class="meter"><span style="width:0%"></span></div>
+        </div>
+        <div class="skill" data-skill="70" data-reveal>
+          <strong>MongoDB</strong>
+          <div class="meter"><span style="width:0%"></span></div>
+        </div>
+        <div class="skill" data-skill="65" data-reveal>
+          <strong>Docker & CI/CD</strong>
+          <div class="meter"><span style="width:0%"></span></div>
+        </div>
+        <div class="skill" data-skill="60" data-reveal>
+          <strong>Web Security</strong>
+          <div class="meter"><span style="width:0%"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="container" aria-label="Projects">
+      <div class="section-title">
+        <h2>Projects</h2>
+        <p>Selected work</p>
+      </div>
+      <div class="filters" role="tablist" aria-label="Project filters">
+        <button class="filter" role="tab" aria-selected="true" aria-pressed="true" data-filter="all">All</button>
+        <button class="filter" role="tab" aria-selected="false" aria-pressed="false" data-filter="web">Web</button>
+        <button class="filter" role="tab" aria-selected="false" aria-pressed="false" data-filter="realtime">Realtime</button>
+        <button class="filter" role="tab" aria-selected="false" aria-pressed="false" data-filter="backend">Backend</button>
+      </div>
+      <div class="grid" id="projectGrid">
+        <!-- Cards populated by JS to show filtering & modal demo -->
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="container" aria-label="Testimonials">
+      <div class="section-title">
+        <h2>Testimonials</h2>
+        <p>What people say</p>
+      </div>
+      <div class="carousel" aria-roledescription="carousel" aria-label="Client testimonials">
+        <div class="track" id="track">
+          <div class="slide">
+            <p>“Shubham shipped our MVP in record time and the quality was superb.”</p>
+            <b>— Priya Sharma, Product Lead</b>
+          </div>
+          <div class="slide">
+            <p>“Performance jumped from 48 to 97 on Lighthouse after his refactor.”</p>
+            <b>— Ankit Verma, CTO</b>
+          </div>
+          <div class="slide">
+            <p>“Rock‑solid backend with clean documentation and tests.”</p>
+            <b>— Neha Gupta, Engineering Manager</b>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:10px">
+        <button class="filter" id="prev">◀</button>
+        <button class="filter" id="next">▶</button>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container" aria-label="Contact">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <p>Let's build something great</p>
+      </div>
+      <div class="about">
+        <div class="panel" data-reveal>
+          <form id="contactForm" novalidate>
+            <div>
+              <label class="sr-only" for="name">Name</label>
+              <input id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div>
+              <label class="sr-only" for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="Email" required />
+            </div>
+            <div class="full">
+              <label class="sr-only" for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Project details" required></textarea>
+            </div>
+            <div>
+              <button class="btn" type="submit">Send</button>
+            </div>
+          </form>
+          <p id="formMsg" role="status" style="margin-top:10px; color:var(--muted)"></p>
+        </div>
+        <div class="panel" data-reveal>
+          <h3>Links</h3>
+          <p>Email: <a href="mailto:hello@example.com">shubhamsharmaoksbi@gmail.com</a></p>
+          <p>GitHub: <a href="#">https://github.com/shubhdavps</a></p>
+          <p>LinkedIn: <a href="#">https://www.linkedin.com/in/shubham-sharma</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap">
+      <span>© <span id="year"></span> Shubham Kumar. All rights reserved.</span>
+      <a href="#" id="backToTop">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- MODAL for Project Details -->
+  <dialog id="projectModal" aria-labelledby="modalTitle">
+    <div class="modal-hero"></div>
+    <div class="modal-head">
+      <h3 id="modalTitle">Project Title</h3>
+      <button class="filter" id="closeModal" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="modalDesc">Project description goes here.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin:10px 0" id="modalChips"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px">
+        <a class="btn" target="_blank" rel="noopener" id="modalLive">Live</a>
+        <a class="btn secondary" target="_blank" rel="noopener" id="modalCode">Code</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // ===== Theme Toggle with Local Storage =====
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('theme');
+    if(saved){
+      document.documentElement.setAttribute('data-theme', saved);
+      themeToggle.setAttribute('aria-pressed', saved === 'dark' ? 'false' : 'true');
+    } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+    themeToggle.addEventListener('click', ()=>{
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      themeToggle.setAttribute('aria-pressed', next === 'dark' ? 'false' : 'true');
+    });
+
+    // ===== Hero Orb Animation (Canvas) =====
+    const c = document.getElementById('orb');
+    const ctx = c.getContext('2d');
+    function resize(){ c.width = c.clientWidth; c.height = c.clientHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+    let t = 0; const dots = 120;
+    function draw(){
+      ctx.clearRect(0,0,c.width,c.height);
+      for(let i=0;i<dots;i++){
+        const angle = (i/dots)*Math.PI*2 + t*0.002;
+        const r = 90 + 50*Math.sin(t*0.004 + i);
+        const x = c.width/2 + Math.cos(angle)*r;
+        const y = c.height/2 + Math.sin(angle)*r*0.6;
+        ctx.beginPath();
+        ctx.arc(x,y, 2 + 1.5*Math.sin(i+t*0.01), 0, Math.PI*2);
+        ctx.fillStyle = `hsla(${(i*3 + t*0.05)%360}, 90%, 60%, .9)`;
+        ctx.fill();
+      }
+      t += 1; requestAnimationFrame(draw);
+    }
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
+
+    // ===== Populate Projects =====
+    const projects = [
+      { id:1, title:'Realtime Chat App', desc:'WebSocket-powered chat with rooms, voice, and moderation tools.', tags:['realtime','web'], live:'#', code:'#' },
+      { id:2, title:'E‑commerce Platform', desc:'React + Spring Boot shop with Stripe payments and admin dashboard.', tags:['web','backend'], live:'#', code:'#' },
+      { id:3, title:'Analytics Dashboard', desc:'Data‑viz with charts, caching, and RBAC.', tags:['web','backend'], live:'#', code:'#' },
+      { id:4, title:'Voice Rooms (Aryana)', desc:'Low‑latency voice chat like Yalla with custom rooms.', tags:['realtime'], live:'#', code:'#' },
+      { id:5, title:'Food Delivery', desc:'End‑to‑end delivery app with tracking and OTP login.', tags:['web','backend'], live:'#', code:'#' },
+      { id:6, title:'NLP Assistant', desc:'Conversational AI with intents, entities, and TTS.', tags:['web'], live:'#', code:'#' },
+    ];
+    const grid = document.getElementById('projectGrid');
+    function cardTemplate(p){
+      return `<article class="card" tabindex="0" role="button" aria-label="Open ${p.title}" data-tags="${p.tags.join(',')}">
+        <div class="thumb"></div>
+        <div class="body">
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="chips">${p.tags.map(t=>`<span class='tag'>${t}</span>`).join('')}</div>
+        </div>
+      </article>`
+    }
+    function render(filter='all'){
+      grid.innerHTML = projects.filter(p=> filter==='all' || p.tags.includes(filter)).map(cardTemplate).join('');
+    }
+    render();
+
+    // ===== Filtering =====
+    const filterBtns = [...document.querySelectorAll('.filter')];
+    filterBtns.forEach(btn=>btn.addEventListener('click', ()=>{
+      const val = btn.dataset.filter;
+      if(!val) return;
+      filterBtns.forEach(b=>{b.setAttribute('aria-pressed','false'); b.setAttribute('aria-selected','false')});
+      btn.setAttribute('aria-pressed','true');
+      btn.setAttribute('aria-selected','true');
+      render(val);
+      revealInit();
+    }));
+
+    // ===== Modal Details =====
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalChips = document.getElementById('modalChips');
+    const modalLive = document.getElementById('modalLive');
+    const modalCode = document.getElementById('modalCode');
+    const closeModalBtn = document.getElementById('closeModal');
+
+    function openModal(p){
+      modalTitle.textContent = p.title;
+      modalDesc.textContent = p.desc;
+      modalChips.innerHTML = p.tags.map(t=>`<span class='tag'>${t}</span>`).join('');
+      modalLive.href = p.live; modalCode.href = p.code;
+      modal.showModal();
+    }
+    function closeModal(){ modal.close(); }
+    closeModalBtn.addEventListener('click', closeModal);
+    document.addEventListener('click', (e)=>{
+      const card = e.target.closest('.card');
+      if(card){
+        const title = card.querySelector('h3').textContent;
+        const p = projects.find(x=>x.title===title);
+        openModal(p);
+      }
+    });
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && modal.open) closeModal(); });
+
+    // ===== Carousel =====
+    const track = document.getElementById('track');
+    let idx = 0;
+    function updateCarousel(){ track.style.transform = `translateX(-${idx*100}%)`; }
+    document.getElementById('prev').addEventListener('click', ()=>{ idx = (idx+2)%3; updateCarousel(); });
+    document.getElementById('next').addEventListener('click', ()=>{ idx = (idx+1)%3; updateCarousel(); });
+    setInterval(()=>{ idx = (idx+1)%3; updateCarousel(); }, 5000);
+
+    // ===== Contact Form (client-side only) =====
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      if(!data.name || !data.email || !data.message){
+        formMsg.textContent = 'Please fill all fields.'; return;
+      }
+      formMsg.textContent = 'Thanks! I\'ll get back within 24 hours.';
+      form.reset();
+    });
+
+    // ===== Reveal on Scroll =====
+    const toReveal = () => document.querySelectorAll('[data-reveal]');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('visible'); })
+    }, {threshold: .15});
+    function revealInit(){ toReveal().forEach(el=>io.observe(el)); }
+    revealInit();
+
+    // ===== Skill meters animate in =====
+    const skillObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          const box = en.target; const val = box.dataset.skill || 0;
+          const bar = box.querySelector('.meter>span');
+          bar.style.transition = 'width 1s ease';
+          requestAnimationFrame(()=>{ bar.style.width = val + '%'; });
+          skillObserver.unobserve(box);
+        }
+      });
+    }, {threshold: .6});
+    document.querySelectorAll('.skill').forEach(el=>skillObserver.observe(el));
+
+    // ===== Back to Top =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('backToTop').addEventListener('click', (e)=>{
+      e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'});
+    });
+
+    // ===== Download CV (generates a simple text file placeholder) =====
+    document.getElementById('downloadCV').addEventListener('click', (e)=>{
+      const blob = new Blob([
+        `Shubham Kumar — CV\n\nSkills: React, TypeScript, Node.js, Spring Boot, PostgreSQL, MongoDB, Docker, CI/CD\nExperience: 3+ years\nEmail: hello@example.com\nLocation: India (IST)`
+      ], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      e.currentTarget.href = url; e.currentTarget.download = 'Shubham_Kumar_CV.txt';
+    });
+
+    // ===== Accessibility niceties =====
+    // Focus ring on keyboard only
+    function handleFirstTab(e){ if(e.key==='Tab'){ document.body.classList.add('user-is-tabbing'); window.removeEventListener('keydown', handleFirstTab); }}
+    window.addEventListener('keydown', handleFirstTab);
+  </script>
+</body>
+</html>
